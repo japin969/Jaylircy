@@ -17,3 +17,7 @@
 - GitHub Actions: ci.yml (push dev / PR main), build.yml (push main + workflow_dispatch, APK release + debug-info, GitHub Release)
 - Test: test/widget_test.dart, test/fixtures/.gitkeep
 - Konteks repo: KILO.md, ROADMAP.md, STATUS.md, TEST_REPORT.md, CHANGELOG.md, README.md, .gitignore
+
+### Catatan Verifikasi Fase 0
+- `flutter analyze` dan `flutter test` lulus via CI (`ci.yml` success).
+- Build APK + GitHub Release via `build.yml` **tidak dapat diverifikasi** (workflow menghasilkan 0 job, tidak ada job yang dijadwalkan). APK belum terbentuk.

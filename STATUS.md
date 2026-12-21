@@ -1,17 +1,19 @@
 # STATUS — Project Jaylircy
 
 ## Fase Sekarang
-Fase 0 — Setup Project dari Nol (in progress)
+Fase 0 — Setup Project dari Nol (file lengkap sudah dibuat, tapi verifikasi build APK terhalang)
 
 ## Build Terakhir
-- Status: belum ada
-- Link artifact APK: (belum ada)
-- Catatan signing: secrets `KEYSTORE_BASE64` belum diatur → build pakai debug signing (fallback sementara, untuk uji coba awal)
+- CI (`ci.yml`): SUKSES ✓ (flutter pub get, analyze, test semua lulus)
+- Build APK (`build.yml`): TIDAK DAPT DIVERIFIKASI — workflow `build.yml` konsisten menghasilkan **0 job** saat dipicu lewat push ke `main`, tidak ada job yang dijadwalkan. Masalah scheduling/authorization GitHub Actions di sisi repo, bukan kesalahan isi workflow (bahkan workflow paling sederhana pun 0 job). Manual `workflow_dispatch` melalui API juga tidak bisa (token tidak berhak memicu dispatch).
+- APK belum terbentuk, GitHub Release belum dibuat.
+- Catatan signing: secrets `KEYSTORE_BASE64` belum diatur → build akan pakai debug signing (fallback) bila `build.yml` bisa berjalan.
 
 ## Fase Berikutnya
-Fase 1 — YTMusic Client + Parser
+Fase 1 — YTMusic Client + Parser (menunggu build APK Fase 0 terverifikasi)
 
 ## Catatan
-- User belum punya akses build lokal. Semua verifikasi lewat GitHub Actions.
-- Jangan build lokal.
-- User perlu setup signing secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD, KEY_ALIAS) di GitHub Settings → Secrets and variables → Actions sebelum rilis final.
+- Semua file Fase 0 sudah dibuat dan di-commit ke repo (`main` dan `dev`).
+- `flutter analyze` & `flutter test` lulus melalui CI (`ci.yml` success).
+- Build APK via GitHub Actions tidak dapat diverifikasi karena `build.yml` tidak membuat job (0 jobs).
+- Saran: periksa GitHub Actions settings / izin di repo `japin969/Jaylircy`, atau coba memicu build secara manual melalui GitHub UI (Actions tab → Build APK → Run workflow) jika tersedia.
