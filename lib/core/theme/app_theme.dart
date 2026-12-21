@@ -11,11 +11,8 @@ class AppTheme {
         colorScheme: ColorScheme.fromSeed(
           seedColor: seedColor,
           brightness: Brightness.dark,
-        ).copyWith(
-          background: backgroundColor,
-          surface: surfaceColor,
-        ),
+        ).copyWith(surface: surfaceColor),
         scaffoldBackgroundColor: backgroundColor,
-        cardTheme: const CardThemeData(color: surfaceColor),
+        cardTheme: const CardTheme(color: surfaceColor),
       );
 }
