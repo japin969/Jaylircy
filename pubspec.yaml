@@ -1,7 +1,7 @@
 name: jaylircy
 description: Music player app (YTMusic + Spotify metadata) for Android.
 publish_to: 'none'
-version: 1.0.0+2
+version: 1.0.0+3
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
@@ -10,7 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_riverpod: 2.6.1
-  dio: 5.7.1
+  dio: 5.11.1
   cached_network_image: 3.4.1
   path_provider: 2.1.7
   cupertino_icons: 1.0.8
