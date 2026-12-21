@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.0+2] — 2026-12-21
+### Added
+- Dokumentasi status build: CI sukses (analyze + test lulus), build APK diblokir (build.yml 0 job, masalah sisi GitHub Actions/repo)
+
 ## [1.0.0+1] — 2026-12-21
 ### Added
 - Initial project setup (Fase 0)
