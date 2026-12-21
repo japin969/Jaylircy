@@ -1,0 +1,4 @@
+#!/bin/sh
+# Gradle launcher that delegates to a system Gradle installation.
+# (No Gradle Wrapper jar is committed; Gradle is provisioned in CI.)
+exec gradle "$@"
