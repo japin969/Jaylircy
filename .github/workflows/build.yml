@@ -98,8 +98,9 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 90
 
-      - name: Upload debug-info artifact
+      - name: Upload debug-info artifact (optional, hanya bila tersedia)
         if: github.ref == 'refs/heads/main'
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: jaylircy-debug-info
@@ -108,7 +109,7 @@ jobs:
 
       - name: Create GitHub Release
         if: github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: "v${{ steps.version.outputs.version }}"
           name: "Jaylircy ${{ steps.version.outputs.version }}"
