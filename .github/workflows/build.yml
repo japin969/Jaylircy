@@ -1,5 +1,8 @@
 name: Build APK
 
+# Fase 0 — build APK release via GitHub Actions.
+# Dipicu pada push ke main dan workflow_dispatch.
+
 on:
   push:
     branches: [main]
